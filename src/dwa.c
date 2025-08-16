@@ -118,7 +118,7 @@ planning(Pose pose, Velocity velocity, Point goal,
       pPose = pose;
       pVelocity.linearVelocity = dw->possibleV[i];
       pVelocity.angularVelocity = dw->possibleW[j];
-      pPose = motion(pPose, pVelocity, config.predictTime);
+      pPose = motion(pPose, pVelocity, config.dt);
       cost = 
         config.velocity * calculateVelocityCost(pVelocity, config) +
         config.heading * calculateHeadingCost(pPose, goal) +
